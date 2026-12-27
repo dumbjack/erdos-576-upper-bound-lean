@@ -1,0 +1,71 @@
+version: v0.4
+project:
+  name: Erdős Problem 576 — Erdős–Simonovits Upper Bound on the Extremal Number of the 3-Cube
+  description: Lean 4 formalization by Gemini Neon of Erdos576.erdos_576.variants.upper_bound
+    from google-deepmind/formal-conjectures, proving the Erdős–Simonovits (1970)
+    upper bound ex(n; Q_3) = O(n^(8/5)) on the extremal number of the 3-dimensional
+    hypercube graph Q_3.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C35
+  - 05C38
+sources:
+- title: Some extremal problems in graph theory
+  authors:
+  - Paul Erdős
+  - Miklós Simonovits
+  location: Combinatorial theory and its applications, I–III (1970), 377–390 ([ErSi70])
+  type: paper
+  relationship: formalizes
+  note: Proves ex(n; Q_3) = O(n^(8/5)), establishing the classic upper bound on the
+    Turán number of the 3-dimensional hypercube Q_3.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/576.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/576.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement: Erdos576.erdos_576.variants.upper_bound.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/576.lean
+  relationship: adapts
+  note: Adapted SimpleGraph.hypercube and Erdos576.erdos_576.variants.upper_bound.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos576.erdos_576.variants.upper_bound
+    from google-deepmind/formal-conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Erdos576
+  statements:
+  - name: erdos_576.variants.upper_bound
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/576.lean.
